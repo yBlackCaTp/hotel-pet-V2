@@ -1,6 +1,6 @@
 // app/admin/page.tsx
 import { prisma } from '@/lib/prisma'
-import { criarRegra, deletarRegra } from '@/app/actions'
+import { criarRegra, deletarRegra, criarBloqueio, deletarBloqueio } from '@/app/actions'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,6 +16,11 @@ export default async function AdminPanel() {
     orderBy: { startDate: 'asc' }
   })
 
+  // Busca as datas bloqueadas
+  const bloqueios = await prisma.blockedDate.findMany({
+    orderBy: { startDate: 'asc' }
+  })
+
   return (
     <div className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-6xl mx-auto space-y-12">
@@ -25,7 +30,7 @@ export default async function AdminPanel() {
           <header className="flex justify-between items-center mb-6 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
             <div>
               <h1 className="text-2xl font-bold text-gray-900">Painel de Gestão</h1>
-              <p className="text-gray-500 text-sm mt-1">Gerencie as reservas do seu Hotel Pet</p>
+              <p className="text-gray-500 text-sm mt-1">Gerencie as reservas do seu Cãodomínio</p>
             </div>
             <div className="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-lg font-semibold text-sm border border-indigo-100">
               {reservas.length} Reservas Totais
@@ -38,7 +43,7 @@ export default async function AdminPanel() {
                 <thead className="bg-gray-50 text-gray-700 uppercase font-semibold text-xs border-b border-gray-100">
                   <tr>
                     <th className="px-6 py-4">Tutor</th>
-                    <th className="px-6 py-4">Pet (Porte)</th>
+                    <th className="px-6 py-4">Cão (Porte)</th>
                     <th className="px-6 py-4">Datas</th>
                     <th className="px-6 py-4">Valor</th>
                     <th className="px-6 py-4">Status</th>
@@ -150,6 +155,75 @@ export default async function AdminPanel() {
                             </button>
                           </form>
                         </div>
+                      </div>
+                    )
+                  })
+                )}
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        {/* --- SEÇÃO 3: BLOQUEIO DE DATAS --- */}
+        <section>
+          <div className="mb-6">
+            <h2 className="text-xl font-bold text-gray-900">Bloqueio de Datas</h2>
+            <p className="text-gray-500 text-sm">Impeça reservas em períodos de manutenção, feriados fechados ou lotação máxima. O período fica indisponível automaticamente no site.</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+
+            {/* Formulário de Novo Bloqueio */}
+            <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 self-start">
+              <h3 className="font-bold text-gray-800 mb-4">Bloquear Período</h3>
+              <form action={criarBloqueio} className="space-y-4">
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="text-xs font-bold text-gray-500 uppercase">Início</label>
+                    <input required name="startDate" type="date" className="w-full mt-1 rounded-lg border-gray-200 p-2.5 text-sm border" />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-gray-500 uppercase">Fim</label>
+                    <input required name="endDate" type="date" className="w-full mt-1 rounded-lg border-gray-200 p-2.5 text-sm border" />
+                  </div>
+                </div>
+                <div>
+                  <label className="text-xs font-bold text-gray-500 uppercase">Motivo (opcional)</label>
+                  <input name="reason" type="text" placeholder="Ex: Manutenção, Lotado" className="w-full mt-1 rounded-lg border-gray-200 p-2.5 text-sm border" />
+                </div>
+                <button type="submit" className="w-full bg-red-600 text-white font-bold py-3 rounded-lg hover:bg-red-700 transition-colors">
+                  Bloquear Datas
+                </button>
+              </form>
+            </div>
+
+            {/* Lista de Bloqueios Ativos */}
+            <div className="md:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              <h3 className="font-bold text-gray-800 mb-4">Períodos Bloqueados</h3>
+
+              <div className="space-y-3">
+                {bloqueios.length === 0 ? (
+                  <p className="text-gray-500 text-sm italic">Nenhuma data bloqueada. Todo o calendário está disponível para reservas.</p>
+                ) : (
+                  bloqueios.map((bloqueio) => {
+                    const deletarComId = deletarBloqueio.bind(null, bloqueio.id)
+
+                    return (
+                      <div key={bloqueio.id} className="flex items-center justify-between p-4 bg-red-50 rounded-xl border border-red-100">
+                        <div>
+                          <div className="font-bold text-gray-900">
+                            {bloqueio.reason || 'Sem motivo informado'}
+                          </div>
+                          <div className="text-sm text-gray-600">
+                            De {bloqueio.startDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })} a {bloqueio.endDate.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}
+                          </div>
+                        </div>
+                        <form action={deletarComId}>
+                          <button type="submit" className="text-red-600 hover:text-red-800 text-sm font-bold bg-white px-3 py-1.5 rounded-lg border border-red-200 transition-colors">
+                            Desbloquear
+                          </button>
+                        </form>
                       </div>
                     )
                   })

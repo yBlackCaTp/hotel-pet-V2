@@ -72,11 +72,11 @@ var __TURBOPACK__imported__module__$5b$next$5d2f$internal$2f$font$2f$google$2f$g
 ;
 ;
 const metadata = {
-    title: "HotelPet | Hospedagem VIP para Cães e Gatos",
-    description: "Hospedagem para cães e gatos com acompanhamento em tempo real, rotina de exercícios e muito carinho. Reserve online em minutos.",
+    title: "Cãodomínio | Hospedagem VIP para Cães",
+    description: "Hospedagem para cães com acompanhamento em tempo real, rotina de exercícios e muito carinho. Reserve online em minutos.",
     openGraph: {
-        title: "HotelPet | Hospedagem VIP para Cães e Gatos",
-        description: "O conforto que o seu pet merece: rotina de exercícios, acompanhamento em tempo real e cuidado de verdade.",
+        title: "Cãodomínio | Hospedagem VIP para Cães",
+        description: "O conforto que o seu cão merece: rotina de exercícios, acompanhamento em tempo real e cuidado de verdade.",
         locale: "pt_BR",
         type: "website"
     }

@@ -1,6 +1,6 @@
 {
   "node": {
-    "406fa159feb8503188efe635d955975d4e7ddb2a80": {
+    "40ee8d90b4a0d22728ac33122bc0b81ccbc0b27cff": {
       "workers": {
         "app/page": {
           "moduleId": "[project]/.next-internal/server/app/page/actions.js { ACTIONS_MODULE0 => \"[project]/app/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
@@ -12,7 +12,7 @@
       "exportedName": "criarReserva",
       "filename": "app/actions.ts"
     },
-    "706ca52812f3837a6d846409b0134ced9d519ba142": {
+    "706cf3d7e0e9b3296eb857d8e9c1375e5923024753": {
       "workers": {
         "app/page": {
           "moduleId": "[project]/.next-internal/server/app/page/actions.js { ACTIONS_MODULE0 => \"[project]/app/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
@@ -22,6 +22,18 @@
         }
       },
       "exportedName": "obterPrecoPreview",
+      "filename": "app/actions.ts"
+    },
+    "005b7e5141dea8515c836c2f877f24ad53accf913c": {
+      "workers": {
+        "app/page": {
+          "moduleId": "[project]/.next-internal/server/app/page/actions.js { ACTIONS_MODULE0 => \"[project]/app/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": true,
+          "exportedName": "obterDatasBloqueadas",
+          "filename": "app/actions.ts"
+        }
+      },
+      "exportedName": "obterDatasBloqueadas",
       "filename": "app/actions.ts"
     }
   },

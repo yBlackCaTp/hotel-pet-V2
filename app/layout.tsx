@@ -13,13 +13,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HotelPet | Hospedagem VIP para Cães e Gatos",
+  title: "Cãodomínio | Hospedagem VIP para Cães",
   description:
-    "Hospedagem para cães e gatos com acompanhamento em tempo real, rotina de exercícios e muito carinho. Reserve online em minutos.",
+    "Hospedagem para cães com acompanhamento em tempo real, rotina de exercícios e muito carinho. Reserve online em minutos.",
   openGraph: {
-    title: "HotelPet | Hospedagem VIP para Cães e Gatos",
+    title: "Cãodomínio | Hospedagem VIP para Cães",
     description:
-      "O conforto que o seu pet merece: rotina de exercícios, acompanhamento em tempo real e cuidado de verdade.",
+      "O conforto que o seu cão merece: rotina de exercícios, acompanhamento em tempo real e cuidado de verdade.",
     locale: "pt_BR",
     type: "website",
   },

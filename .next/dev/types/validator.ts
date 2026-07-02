@@ -56,6 +56,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../../app/pagamento/[bookingId]/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/pagamento/[bookingId]">> = Specific
+  const handler = {} as typeof import("../../../app/pagamento/[bookingId]/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../../app/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/">> = Specific
@@ -69,6 +78,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
 {
   type __IsExpected<Specific extends AppPageConfig<"/sucesso">> = Specific
   const handler = {} as typeof import("../../../app/sucesso/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/api/pagamento/processar/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/pagamento/processar">> = Specific
+  const handler = {} as typeof import("../../../app/api/pagamento/processar/route.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check

@@ -46,7 +46,10 @@ model Booking {
   user          User     @relation(fields: [userId], references: [id])
   petId         String
   pet           Pet      @relation(fields: [petId], references: [id])
-  
+
+  termosAceitos    Boolean   @default(false)
+  termosAceitosEm  DateTime?
+
   createdAt     DateTime @default(now())
 }
 // Tabela para a Regra Suprema (Ajustes Manuais de Preço)
@@ -56,5 +59,14 @@ model PricingRule {
   startDate DateTime // Data de início da regra
   endDate   DateTime // Data de fim da regra
   price     Float    // O preço supremo (Ex: 100)
+  createdAt DateTime @default(now())
+}
+
+// Tabela de datas bloqueadas pelo admin (manutenção, lotação, feriados fechados etc.)
+model BlockedDate {
+  id        String   @id @default(cuid())
+  startDate DateTime
+  endDate   DateTime
+  reason    String?
   createdAt DateTime @default(now())
 }
